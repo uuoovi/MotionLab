@@ -1,0 +1,4 @@
+# Python 3.12 • browser checks. The application itself needs no pip packages.
+playwright==1.62.0
+Pillow==13.0.0
+numpy==2.3.5

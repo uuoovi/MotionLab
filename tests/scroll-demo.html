@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MotionLab 录制测试 · 折页</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;background:#17181a;font-family:Arial,"Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+body{height:calc(2200px + 100vh);color:#191c1a}
+.page{position:sticky;top:0;overflow:hidden;height:100vh;isolation:isolate;display:flex;flex-direction:column;padding:6vmin;background:#eeeade}
+.header,footer{display:flex;align-items:center;justify-content:space-between;font-size:3vmin;font-weight:700}
+header i{font-style:normal;color:#eb4920}
+main{flex:auto;display:flex;flex-direction:column;justify-content:center}
+h1{font-size:14vmin;line-height:1.06;letter-spacing:-.067em;margin:0;width:max-content}
+p{font-size:3.5vmin;margin:3vmin 0 0}
+.crown{position:absolute;z-index:-1;inset:auto 8vw auto auto;top:50%;width:55vmin;aspect-ratio:1;border-radius:50%;background:#fe5226;display:grid;place-items:center}
+.crown i{width:112%;height:12%;display:block;position:absolute;background:#eb4920;transform:rotate(calc(var(--step)*22.5deg));border-radius:40px}
+.crown::after{content:"";position:absolute;width:55%;height:55%;border-radius:50%;background:#efc96b;box-shadow:0 0 0 4vmin #18171c}
+#meter{background:#191c1a17;border-radius:50px;height:1vmin;width:70%;overflow:hidden}
+#bar{background:currentColor;height:100%;transform-origin:left}
+#distance{font-family:monospace}
+@media(max-aspect-ratio:11/10){main{justify-content:start;padding-top:9vmin}.crown{top:68%;right:16vw}}
+@media(min-aspect-ratio:11/10) and (max-aspect-ratio:15/10){.crown{width:43vmin;right:5vw}h1{font-size:12vmin}}
+</style>
+<div class="page">
+  <header class="header"><span><i>///</i> MotionLab</span><span>SCROLL STUDY</span></header>
+  <main><h1>Paper<br>Flower</h1><p>纸上开花</p></main>
+  <div class="crown"></div>
+  <footer><div id="meter"><div id="bar"></div></div><span id="distance"></span></footer>
+</div>
+<script>
+const flower=document.querySelector('.crown')
+for(let i=0;i<8;i++) {
+  const petal=document.createElement('i')
+  petal.style.setProperty('--step',i)
+  flower.append(petal)
+}
+function fold() {
+  const y=scrollY
+  flower.style.transform='translateY(-50%) rotate('+y/9+'deg) scale('+(1-.22*Math.sin(y/400))+')'
+  document.querySelector('#bar').style.transform='scaleX('+Math.min(1,y/1600)+')'
+  document.querySelector('#distance').textContent=Math.round(y)+' px'
+  document.querySelector('.page').style.background=y>=1300?'#c4e989':y>=400?'#b2ccf6':'#eeeade'
+}
+addEventListener('scroll',fold)
+fold()
+</script>
+</html>

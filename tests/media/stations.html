@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh">
+  <meta charset="utf-8" /><title>三站夜航</title>
+  <style>
+    body {
+      margin: 0;
+      background: #11121b;
+      color: white;
+      font: 28px sans-serif;
+    }
+    section {
+      width: 100%;
+      height: 620px;
+      overflow: hidden;
+      position: relative;
+    }
+    section b {
+      font: 900 115px/1.15 sans-serif;
+      display: inline-block;
+      margin: 160px 0 0 54px;
+    }
+    section p {
+      font-size: 32px;
+      letter-spacing: 0.1ch;
+      margin-left: 60px;
+    }
+    section em {
+      position: absolute;
+      right: 125px;
+      top: 105px;
+      color: #ffc99a;
+      font: bold 162px/1 sans-serif;
+    }
+    section i {
+      position: absolute;
+      width: 485px;
+      height: 485px;
+      right: 62px;
+      top: 48px;
+      border-radius: 50%;
+      border: 3px solid currentColor;
+    }
+    section div {
+      position: absolute;
+      background: currentColor;
+      border-radius: 50%;
+      width: 200px;
+      height: 200px;
+      right: 220px;
+      top: 260px;
+    }
+    header,
+    footer {
+      position: fixed;
+      left: 0;
+      right: 0;
+      background: #151927;
+      display: flex;
+      align-items: center;
+      padding: 0 52px;
+      height: 84px;
+      justify-content: space-between;
+    }
+    header {
+      top: 0;
+    }
+    footer {
+      bottom: 0;
+      font: 24px monospace;
+      color: #d5daed;
+    }
+    #bits {
+      display: flex;
+      width: 320px;
+      height: 40px;
+      position: fixed;
+      bottom: 20px;
+      left: 960px;
+    }
+    #bits span {
+      width: 40px;
+    }
+    ::-webkit-scrollbar {
+      width: 0;
+    }
+  </style>
+  <main></main>
+  <header><span>三站夜航　/　NIGHT SKY</span><span>本地动效测试 · 线下展映</span></header>
+  <footer><span id="meta"></span></footer>
+  <div id="bits"></div>
+  <script>
+    const names = ['海上日落', '星尘之路', '北极光带', '月下潮汐', '晨光初现'];
+    const labels = ['SUNSET', 'STARDUST', 'AURORA', 'TIDAL MOON', 'DAYBREAK'];
+    let m = document.querySelector('main');
+    for (let i = 0; i < 5; i++) {
+      let el = document.createElement('section');
+      el.innerHTML =
+        '<b>' +
+        names[i] +
+        '</b><p>' +
+        labels[i] +
+        ' / N° 0' +
+        (i + 1) +
+        '</p><i></i><div></div><em>0' +
+        (i + 1) +
+        '</em>';
+      el.style.color = ['#ff8380', '#ffd193', '#88dfdb', '#dda8ef', '#bbcbfb'][i];
+      el.style.background = 'hsl(' + (220 + i * 29) + ' 32% 17%)';
+      m.append(el);
+    }
+    function frame(side, n, y) {
+      document
+        .querySelectorAll('i')
+        .forEach(
+          (item, j) =>
+            (item.style.transform = 'scale(' + (1 + 0.18 * Math.sin((y - j * 620) / 157)) + ')')
+        );
+      document
+        .querySelectorAll('section div')
+        .forEach(
+          (item, j) =>
+            (item.style.transform =
+              'translateX(' + Math.round(91 * Math.cos((y - j * 620) / 97)) + 'px)')
+        );
+      scrollTo(0, y);
+      document.querySelector('#meta').innerText =
+        side + ' / IMAGE ' + String(n).padStart(3, '0') + '     SCROLL ' + scrollY + ' px';
+      document.querySelector('#bits').innerHTML = Array.from(
+        { length: 8 },
+        (_, i) => '<span style="background:' + ((n >> i) & 1 ? 'white' : 'black') + '"></span>'
+      ).join('');
+      if (side === 'B') {
+        document.querySelector('main section:nth-child(2) b').style.clipPath = 'inset(0 70px 0 0)';
+        document.querySelector('main section:nth-child(3) div').style.opacity = '.1';
+      }
+      return scrollY;
+    }
+  </script>
+</html>

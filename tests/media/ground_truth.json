@@ -1,0 +1,11 @@
+{
+  "fps": 24,
+  "width": 640,
+  "height": 360,
+  "frames": 192,
+  "offset": 0.5,
+  "rect": [224, 176, 80, 80],
+  "interval": [4, 5],
+  "mask_rgb": [26, 46, 247],
+  "portrait": {"width": 360, "height": 640, "frames": 72}
+}
